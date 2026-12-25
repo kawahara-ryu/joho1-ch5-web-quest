@@ -111,6 +111,7 @@
     const QUIZZES = [
         {
             id: 1,
+            conceptCard: {"img": "./card_tcp_udp.svg", "title": "📦 1コマ攻略：確実なTCP vs 高速なUDP", "caption": "Web・メールなど欠落NGはTCP、音声通話・配信など低遅延重視はUDP！"},
             tag: 'TCP/IP 4階層とHTTP',
             text: 'WebブラウザとWebサーバの間でHTMLや画像をやり取りするHTTPが属する階層と、データをパケットに分割・順序制御するプロトコルの組合せはどれか。',
             opts: [
@@ -196,7 +197,7 @@
         tabs: [
             {
                 label: '1. HTTP/Cookie',
-                html: `<svg viewBox="0 0 520 118" role="img" aria-label="HTTP通信とCookieのシーケンス図" style="width:100%;max-width:520px;height:auto;display:block;margin:4px auto 8px;background:#0B1224;border-radius:8px;">
+                html: `<div class="lego-concept-card" style="margin-top:0;margin-bottom:8px;"><img src="./card_public_key.svg" alt="🔐 1コマ攻略：HTTPSは公開鍵で鍵交換＋暗号通信！" loading="lazy"><div class="lego-concept-meta"><h5>🔐 1コマ攻略：HTTPSは公開鍵で鍵交換＋暗号通信！</h5><p>盗聴・改ざん・なりすましを防ぐため、Webは標準ポート443のHTTPSを使うよ。</p></div></div><svg viewBox="0 0 520 118" role="img" aria-label="HTTP通信とCookieのシーケンス図" style="width:100%;max-width:520px;height:auto;display:block;margin:4px auto 8px;background:#0B1224;border-radius:8px;">
                     <rect x="18" y="8" width="96" height="24" rx="5" fill="#1E3A8A" stroke="#22D3EE" stroke-width="1.5"/><text x="66" y="24" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">ブラウザ</text>
                     <rect x="406" y="8" width="96" height="24" rx="5" fill="#064E3B" stroke="#22C55E" stroke-width="1.5"/><text x="454" y="24" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">Webサーバ</text>
                     <line x1="66" y1="34" x2="66" y2="112" stroke="#64748B" stroke-width="1.5"/><line x1="454" y1="34" x2="454" y2="112" stroke="#64748B" stroke-width="1.5"/>
@@ -877,7 +878,7 @@
                 <article class="${cls}">
                     <div class="quiz-head"><span>Q${q.id}. ${q.tag}</span><span>${answered ? (isOk ? 'PASS' : 'MISS') : '未解答'}</span></div>
                     <p class="quiz-text">${q.text}</p>
-                    <div class="quiz-visual">${buildQuizVisual(q.id)}</div>
+                    <div class="quiz-visual"><div class="mock-vis-wrap"><div class="mock-vis-cap">📊 問題資料（拡大＆ペン対応）</div><div class="mock-vis-svg-box">${buildQuizVisual(q.id)}</div></div></div>
                     <div class="quiz-opts">${optsHtml}</div>
                     ${expHtml}
                 </article>`;
